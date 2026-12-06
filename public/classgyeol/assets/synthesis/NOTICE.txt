@@ -1,0 +1,6 @@
+클래스결 음성 대화는 Supertonic 3의 합성 음성을 사용합니다. 음성 모델 및 기본 음색에는 동봉한 BigScience Open RAIL-M 라이선스와 사용 제한이 적용됩니다.
+원본 모델과 음색: https://huggingface.co/Supertone/supertonic-3
+원본 모델 리비전 3cadd1ee6394adea1bd021217a0e650ede09a323에서 다차원 가중치를 채널별 INT8로 변환했습니다.
+브라우저 배포를 위해 ONNX 파일을 나누었으며 로드할 때 원래 순서로 합칩니다.
+Supertonic 웹 추론 코드 (MIT): https://github.com/supertone-oss-archive/supertonic/tree/main/web
+ONNX Runtime Web 1.22.0 (MIT): https://github.com/microsoft/onnxruntime

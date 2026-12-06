@@ -1,0 +1,5 @@
+클래스결 마음 친구의 한국어 음성
+Supertone의 Supertonic 3 모델(3cadd1ee6394adea1bd021217a0e650ede09a323)과 공식 기본 음색으로, data.js의 공개 예시 문장을 미리 합성했습니다.
+콩이 F1 · 뿌우 M1 · 토리 F2 · 보리 M2 · 나비 F3 · 포포 M3 · 루루 F4 · 단이 M4 · 두리 M5 · 삐오 F5
+친구와 대사에 따라 말하기 속도를 조정하고 일부 맞장구에 호흡을 넣었습니다. 배포 파일에는 합성된 MP3만 포함합니다.
+https://huggingface.co/Supertone/supertonic-3

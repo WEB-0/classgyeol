@@ -1,0 +1,18 @@
+{
+  "duration_predictor": [
+    "duration_predictor-444809a0b7ba.bin"
+  ],
+  "text_encoder": [
+    "text_encoder-02220ec635e7.bin"
+  ],
+  "vector_estimator": [
+    "vector_estimator-eb67e7d2f8e0.bin",
+    "vector_estimator-11c022efdd69.bin",
+    "vector_estimator-ce499bea8b34.bin",
+    "vector_estimator-c3217200ad1d.bin"
+  ],
+  "vocoder": [
+    "vocoder-fea50e7a100b.bin",
+    "vocoder-12b3ade115f0.bin"
+  ]
+}

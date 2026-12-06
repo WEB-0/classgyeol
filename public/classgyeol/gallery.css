@@ -1,0 +1,25 @@
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.6 var(--lobby-font); word-break:keep-all; color:var(--lobby-ink); }
+button { font:inherit; cursor:pointer; }
+.gallery-skip { position:fixed; top:-60px; left:12px; background:white; padding:9px; z-index:10; }
+.gallery-skip:focus { top:10px; }
+.gallery-main { padding:38px 0 48px; }
+.gallery-heading { position:relative; border-bottom:1px solid var(--lobby-line); margin-bottom:25px; padding-bottom:24px; }
+.gallery-heading h1 { font-size:clamp(32px,4vw,56px); letter-spacing:-.075em; line-height:1.2; margin:0; }
+.gallery-heading h1 span { color:#db663e; }
+.gallery-heading p { color:var(--lobby-muted); margin:10px 0 17px; }
+.gallery-tools { display:flex; gap:8px; flex-wrap:wrap; }
+.gallery-tools button { border:1px solid var(--lobby-line); background:white; color:var(--lobby-ink); padding:7px 12px; min-height:38px; font:600 14px/1.5 var(--lobby-font); border-radius:9px; }
+.gallery-tools button:first-child { color:white; background:var(--lobby-blue); border-color:var(--lobby-blue); }
+.friend-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:17px; }
+.friend-card { display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--lobby-line); border-radius:15px; background:white; box-shadow:0 3px 0 #e5e7e5; }
+.friend-art { display:grid; place-items:center; background:var(--friend-color); padding:9px 6px; }
+.friend-art .character { width:min(100%,165px); height:auto; aspect-ratio:1; }
+.friend-copy { flex:1; display:flex; flex-direction:column; align-items:flex-start; padding:16px; }
+.friend-copy h2 { display:flex; gap:8px; align-items:baseline; font-size:23px; letter-spacing:-.065em; line-height:1.3; margin:0; }
+.friend-copy h2 small { color:var(--lobby-muted); font-size:13px; font-weight:500; letter-spacing:0; }
+.friend-copy p { margin:8px 0 14px; color:var(--lobby-ink); line-height:1.6; font-size:15px; }
+.friend-copy a { margin-top:auto; color:var(--lobby-blue); font-size:13px; text-underline-offset:3px; }
+@media(max-width:1000px){.friend-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(max-width:760px){.friend-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}}
+@media(max-width:540px){.gallery-main{padding-top:23px}.friend-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.friend-copy{padding:12px}.friend-copy p{font-size:14px}.friend-art .character{max-width:132px}.friend-copy h2{font-size:20px}}

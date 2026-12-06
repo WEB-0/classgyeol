@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>캐릭터 목소리 고르기 · 클래스결</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f4;color:#293b33;font-family:'Apple SD Gothic Neo','Malgun Gothic',-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;line-height:1.6;word-break:keep-all}
+main{max-width:980px;margin:0 auto;padding:28px 24px 48px}a{color:#315d50}h1{font-size:24px;letter-spacing:-1px;margin:14px 0 4px}p.lead{color:#78856c;margin:0 0 22px;font-size:13px}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+.list{display:flex;flex-direction:column;gap:6px}.list button{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid #e8ebe4;background:#fff;border-radius:11px;padding:8px 11px;font:inherit;cursor:pointer;color:inherit}
+.list button img{width:38px;height:38px}.list button small{display:block;color:#8a9386;font-size:11px}.list button[aria-pressed="true"]{border-color:#7d9a6c;background:#eef3e7;box-shadow:0 0 0 2px #91ad8430}
+.panel{background:#fff;border:1px solid #e8ebe4;border-radius:16px;padding:22px}
+label{display:block;font-size:12px;font-weight:600;color:#728362;margin:16px 0 6px}label:first-child{margin-top:0}
+select,textarea,input[type=text]{width:100%;border:1px solid #dfe5d7;background:#fbfcf9;border-radius:8px;padding:10px 12px;font:inherit;color:#40533a}textarea{min-height:92px;resize:vertical}
+.voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px}.voices button{border:1px solid #dfe5d7;background:#fbfcf9;border-radius:8px;padding:8px 6px;font:inherit;font-size:13px;cursor:pointer;color:#55674b}
+.voices button[aria-pressed="true"]{background:#315d50;border-color:#315d50;color:#fff;font-weight:600}.voices button.saved:after{content:' ●';font-size:9px;vertical-align:2px}
+.rate{display:flex;align-items:center;gap:12px}.rate input{flex:1;accent-color:#557648}.rate output{min-width:44px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:#55674b}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;align-items:center}.btn{display:inline-flex;align-items:center;gap:8px;border-radius:9px;padding:10px 18px;font:inherit;font-weight:600;font-size:13px;cursor:pointer;border:1px solid #dce3d8;background:#fff;color:inherit;min-height:42px}
+.btn.primary{background:#315d50;border-color:#315d50;color:#fff}.btn:disabled{opacity:.5;cursor:default}#status{font-size:12px;color:#78856c}#status.error{color:#a5532f}
+.note{margin-top:18px;background:#f3f6ec;border-radius:10px;padding:13px 15px;font-size:12px;color:#6f8060;line-height:1.8}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #aebc74;outline-offset:2px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.list{flex-direction:row;overflow-x:auto;padding-bottom:6px}.list button{flex:0 0 auto}}
+</style>
+<link rel="stylesheet" href="./classroom.css">
+<style>
+body{background:var(--lobby-paper);color:var(--lobby-ink);font-family:var(--lobby-font)}
+main{padding-top:38px}h1{font-size:clamp(28px,4vw,39px);letter-spacing:-.07em}a,label{color:var(--lobby-blue)}
+p.lead,.note,#status,.list button small{color:var(--lobby-muted)}p.lead{font-size:15px}
+.list button,.panel,.voices button,textarea,input[type=text]{border-color:var(--lobby-line);color:var(--lobby-ink)}
+.list button[aria-pressed=true]{border-color:var(--lobby-blue);background:#eef2ff;box-shadow:none}
+.voices button[aria-pressed=true]{background:var(--lobby-blue);border-color:var(--lobby-blue)}
+.note,textarea,input[type=text],.voices button{background:#f3f6fd}.rate input{accent-color:var(--lobby-blue)}
+</style>
+</head>
+<body>
+<main>
+  <a href="./index.html#/settings">← 클래스결로 돌아가기</a>
+  <h1>캐릭터 목소리 고르기</h1>
+  <p class="lead">목소리·말투 지시·속도를 바꿔 가며 들어 보고, 마음에 들면 저장하세요. 저장하면 다음 대화부터 바로 쓰입니다. 들어 볼 때마다 음성 합성 비용이 조금씩 나갑니다.</p>
+  <div class="layout">
+    <div class="list" id="list" role="group" aria-label="캐릭터"></div>
+    <section class="panel">
+      <label>목소리 <span style="font-weight:400">(● 는 지금 저장된 목소리)</span></label>
+      <div class="voices" id="voices" role="group" aria-label="목소리"></div>
+      <label for="style">말투 지시 <span style="font-weight:400">— 어떻게 말할지 글로 적습니다</span></label>
+      <textarea id="style" maxlength="300"></textarea>
+      <label for="rate">재생 속도</label>
+      <div class="rate"><input id="rate" type="range" min="0.9" max="1.4" step="0.05"><output id="rate-out"></output></div>
+      <label for="sample">들어 볼 문장</label>
+      <input id="sample" type="text" maxlength="200">
+      <div class="actions">
+        <button class="btn primary" id="listen">▶ 들어 보기</button>
+        <button class="btn" id="save">이 캐릭터에 저장</button>
+        <span id="status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="note">팁: 말투 지시에 “낭독하지 말고 친구에게 말하듯”, “문장 끝을 올리지 말고” 같은 구체적인 말을 넣으면 달라집니다. 속도는 목소리 높낮이를 유지한 채 재생만 빠르게 합니다. 이 목소리들은 영어에 맞춰 만들어져 한국어에서는 어색함이 남을 수 있습니다.</div>
+    </section>
+  </div>
+</main>
+<script>
+(async () => {
+  const $=id=>document.getElementById(id),status=(text,error)=>{$('status').textContent=text;$('status').className=error?'error':''};
+  const samples={hamster:'우와, 그런 일이 있었구나! 그때 기분은 어땠어?',elephant:'천천히 말해도 돼. 그때 많이 속상했겠다.',rabbit:'와, 정말 기뻤겠다! 누구한테 제일 고마웠어?',dog:'친구랑 같이 했구나! 뭐가 제일 재미있었어?',cat:'그랬구나. 그때 네 마음은 어땠는지 들려줄래?',penguin:'걱정될 수 있어. 언제 제일 떨리는 것 같아?',fox:'그건 억울했겠다. 뭐가 가장 속상했어?',panda:'어려운 건 당연해. 어디에서 막혔는지 말해 줄래?',bear:'그랬구나. 집에서는 어떤 일이 있었어?',chick:'처음 해 본 거구나! 떨리지는 않았어?'};
+  let session;try{session=await (await fetch('/api/auth/session',{credentials:'same-origin',cache:'no-store'})).json()}catch{}
+  if(session?.user?.role!=='teacher'){document.querySelector('.layout').textContent='교사로 로그인한 뒤 사용할 수 있어요.';return}
+  let data;try{data=await (await fetch('/api/voices',{cache:'no-store'})).json()}catch{data=null}
+  if(!data?.characters){document.querySelector('.layout').innerHTML='<section class="panel">음성 설정이 아직 연결되지 않았어요. 클래스결로 돌아가 주세요.</section>';return}
+  let current=Object.keys(data.characters)[0],voice='',audio=null,url='';
+  function renderList(){$('list').innerHTML=Object.entries(data.characters).map(([id,c])=>`<button type="button" data-id="${id}" aria-pressed="${id===current}"><img src="./assets/characters/web/${id}.webp" alt=""><span><b>${c.name}</b><small>${c.topic}</small></span></button>`).join('')}
+  function renderVoices(){const saved=data.characters[current].voice;$('voices').innerHTML=data.voices.map(v=>`<button type="button" data-voice="${v}" class="${v===saved?'saved':''}" aria-pressed="${v===voice}">${v}</button>`).join('')}
+  function load(id){current=id;const c=data.characters[id];voice=c.voice;$('style').value=c.voice_style||'';$('rate').value=c.voice_rate||1;$('rate-out').textContent=Number($('rate').value).toFixed(2)+'배';$('sample').value=samples[id]||'안녕, 오늘 하루는 어땠어?';renderList();renderVoices();status('')}
+  const settings=()=>({voice,voice_style:$('style').value.trim(),voice_rate:Number($('rate').value)});
+  async function listen(){
+    if(!data.ready){status('AI 음성 연결 준비 중이에요. 글로 이야기를 남길 수 있어요.',true);return}
+    const text=$('sample').value.trim();if(!text)return;
+    if(audio){audio.pause();audio=null}if(url){URL.revokeObjectURL(url);url=''}
+    $('listen').disabled=true;status('목소리를 만드는 중…');const started=performance.now();
+    try{
+      const res=await fetch('/api/tts',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':session.csrfToken},body:JSON.stringify({character:current,text,preview:settings()})});
+      if(!res.ok)throw new Error((await res.json().catch(()=>({}))).error||('오류 '+res.status));
+      url=URL.createObjectURL(await res.blob());audio=new Audio(url);audio.playbackRate=Number($('rate').value);
+      status(`${voice} · 만드는 데 ${((performance.now()-started)/1000).toFixed(1)}초`);await audio.play();
+    }catch(error){status(error.message||'재생하지 못했어요.',true)}finally{$('listen').disabled=false}
+  }
+  async function save(){
+    $('save').disabled=true;
+    try{
+      const res=await fetch('/api/voice-save',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':session.csrfToken},body:JSON.stringify({character:current,...settings()})});
+      if(!res.ok)throw new Error((await res.json().catch(()=>({}))).error||'저장하지 못했어요.');
+      Object.assign(data.characters[current],settings());renderVoices();status(`${data.characters[current].name}의 목소리를 저장했어요.`);
+    }catch(error){status(error.message,true)}finally{$('save').disabled=false}
+  }
+  $('list').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)load(b.dataset.id)});
+  $('voices').addEventListener('click',e=>{const b=e.target.closest('[data-voice]');if(!b)return;voice=b.dataset.voice;renderVoices();listen()});
+  $('rate').addEventListener('input',()=>{$('rate-out').textContent=Number($('rate').value).toFixed(2)+'배';if(audio)audio.playbackRate=Number($('rate').value)});
+  $('listen').addEventListener('click',listen);$('save').addEventListener('click',save);
+  load(current);
+})();
+</script>
+</body>
+</html>

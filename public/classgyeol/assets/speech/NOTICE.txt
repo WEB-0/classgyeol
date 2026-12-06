@@ -1,0 +1,5 @@
+Multilingual Whisper base, Q5_1. OpenAI Whisper, MIT.
+Converted model: https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-base-q5_1.bin
+SHA-256 of concatenated parts: 422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898
+Browser inference: @fugood/node-whisper-wasm 1.2.0-rc.2, single-thread runtime.
+https://github.com/mybigday/whisper.node

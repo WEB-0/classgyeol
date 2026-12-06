@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#284bb7">
+  <title>클래스결 · 가상 학급 시연</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../classroom.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script src="./demo.js" defer></script>
+</head>
+<body>
+  <header class="demo-header">
+    <div class="demo-heading"><a class="demo-brand" href="./index.html"><img src="../favicon.svg" alt=""><strong>클래스결</strong><span>가상 학급 시연</span></a><button id="demo-reset" class="demo-reset">처음 상태로 되돌리기</button></div>
+    <div class="demo-notice" role="note"><strong>가상 학급 시연</strong><span>공개 웹 시연에서는 AI가 학생 대화에 답하고 교사의 기록 초안을 작성해요. 지어낸 이야기로 체험해 주세요. 시연 대화는 학급 기록에 저장되지 않아요.</span></div>
+    <div class="demo-controls"><nav class="demo-roles" aria-label="시연 역할"><button data-demo-role="student" aria-pressed="true">학생 화면</button><button data-demo-role="teacher" aria-pressed="false">선생님 화면</button><label id="demo-student-label" hidden>가상 학생 <select id="demo-student" aria-label="시연할 가상 학생"></select></label></nav><nav class="demo-tour" aria-label="기능 둘러보기"><span>바로 보기</span><button data-demo-view="calendar">행사 기록</button><button data-demo-view="student">학생 소감</button><button data-demo-view="ledger">월별 누가기록</button><button data-demo-view="behavior">행발 초안</button></nav></div>
+  </header>
+  <main class="demo-main"><iframe id="demo-frame" allow="microphone 'self'; autoplay 'self'" title="클래스결 가상 학급 시연 화면" sandbox="allow-forms allow-scripts allow-same-origin allow-modals allow-downloads" referrerpolicy="no-referrer"></iframe><p id="demo-loading" role="status">가상 학급을 준비하고 있어요…</p></main>
+  <div id="demo-status" class="demo-status" role="status" aria-live="polite"></div>
+  <noscript>가상 학급 시연을 보려면 자바스크립트를 켜 주세요.</noscript>
+</body>
+</html>

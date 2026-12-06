@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#284bb7">
+  <title>마음 친구들 · 클래스결</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./characters.css?v=20261123">
+  <link rel="stylesheet" href="./classroom.css">
+  <link rel="stylesheet" href="./gallery.css?v=20261123">
+</head>
+<body class="gallery-page">
+  <a class="gallery-skip" href="#main">본문으로 바로가기</a>
+  <header class="lobby-header"><div class="lobby-header-inner">
+    <a class="lobby-brand" href="./index.html"><img src="./favicon.svg" width="40" height="40" alt=""><span>클래스결</span></a>
+    <nav aria-label="주 메뉴"><a href="./index.html">우리 교실</a><a class="lobby-current" href="./characters.html" aria-current="page">마음 친구들</a></nav>
+    <a class="lobby-demo" href="./demo/index.html#student">대화 체험</a>
+  </div></header>
+  <main id="main" class="gallery-main">
+    <section class="gallery-heading">
+      <h1>마음 친구들<span aria-hidden="true">.</span></h1>
+      <p>고마운 일, 속상했던 순간, 아직 정리가 안 된 마음까지.<br>열 친구가 어떤 말로 대화를 시작하는지 만나 봐.</p>
+      <div class="gallery-tools"><button data-greet-all>모두에게 인사하기</button><button data-blink-all>눈 깜빡임 보기</button><button class="motion-toggle" data-motion-toggle>움직임 쉬기</button></div>
+    </section>
+    <section id="friends" class="friend-grid" aria-label="마음 친구 10명"></section>
+  </main>
+  <script src="./character-rigs.js?v=20261123"></script>
+  <script src="./characters.js?v=20261123"></script>
+  <script src="./data.js?v=20261123"></script>
+  <script>
+    const friends = window.ClassGyeolData.topics;
+    document.querySelector('#friends').innerHTML = friends.map(friend => `
+      <article class="friend-card" style="--friend-color:${friend.color}">
+        <div class="friend-art">${window.ClassGyeolCharacters.html(friend.id, 165, true)}</div>
+        <div class="friend-copy"><h2>${friend.name}<small>${friend.species}</small></h2>
+          <p>“${friend.question}”</p><a href="./assets/characters/${friend.id}.png" download="${friend.name}_${friend.species}.png" aria-label="${friend.name} 투명 PNG 저장">PNG 저장</a>
+        </div>
+      </article>`).join('');
+    window.ClassGyeolCharacters.sync();
+  </script>
+</body>
+</html>

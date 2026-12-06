@@ -1,0 +1,14 @@
+{
+  "workerName": "classgyeol-classroom",
+  "databaseName": "classgyeol-records",
+  "databaseId": "발급받은-D1-데이터베이스-UUID",
+  "backupMode": "d1-time-travel",
+  "teacherEmail": "teacher@example.com",
+  "teacherSignupMode": "open",
+  "googleClientId": "",
+  "origin": "",
+  "openAiStudentZdrConfirmed": false,
+  "workersAiChat": false,
+  "studentAiEnabled": false,
+  "aiGlobalDailyLimit": 2000
+}
